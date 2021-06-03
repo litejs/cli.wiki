@@ -158,4 +158,17 @@ it ("should test", function(assert, mock) {
 })
 ```
 
+## Coverage
+
+This module does not have a built-in test coverage
+as existing tools just magically work. :)  
+Prefix your test command with
+[c8](https://github.com/bcoe/c8) or
+[nyc](https://github.com/istanbuljs/nyc)
+and add coverage configuration to your
+[package.json](https://github.com/litejs/cli/blob/main/package.json).
+
+```
+c8 lj test
+```
 
