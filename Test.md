@@ -1,56 +1,31 @@
 
 [CLI]: https://github.com/litejs/cli
 
-**[@litejs/cli][CLI]** provides a dead simple test framework with
+Simple test framework with
 [structure](#structure),
 [assertions](#assertions),
 [mocks](#mocks),
 and [snapshots](#snapshots).
 
- - without external dependencies
- - writen in ES5 to be usable on every enviroment (IE5.5 with polyfill or iotjs)
- - under 10kB when minified
+ - no external dependencies, writen in ES5, under 10kB when minified
 
 
-# Get Started
+## Get Started
 
  1. Install LiteJS command line tools to get command line utility `lj`.
     ```javascript
     npm install -g @litejs/cli
     ```
-
  2. Write your first unit test.
  3. Run tests.
     ```javascript
     lj test
     ```
 
-## Options
+## Structure
 
-`lj test` accepts several options.
-
- - **--globals=describe,it** - Expose methods in global scope.
-   > `--no-globals` `--globals=describe,it,test,should`
- - **--seed=1234** - Mock random with specified seed, otherwise it is random.
- - **--stack=4** - Show 4 lines is stacktrace.
- - **--status=1** - Exit with status code showing failed tests.
-   > `--no-status`
- - **--timeout=999** - Default timeout for all test cases in `ms`.
-
-## Configuration in package.json
-
-All command line options can be written to package.json
-
-```json
-{
-  "litejs": {
-    "test": "test/index.js"
-  }
-}
-```
-
-
-# Structure
+See [structure test](https://github.com/litejs/cli/blob/main/test/test-structure.js)
+for more examples.
 
 ```javascript
 // All methods are attached to describe,
@@ -71,6 +46,46 @@ describe("My first TestSuite", function() {
     })
 })
 ```
+
+### Data tables
+
+LiteJS test framework offers built-in support for data tables at every level,
+making it easy to generate test suites and cases with your own data.
+
+```javascript
+var suitesTable = [
+	[ "sqlite", function() { return Promise.resolve() } ],
+	[ "mysql", function() { return Promise.resolve() } ]
+]
+, casesTable = [
+	[ "INSERT", 3 ],
+	[ "DELETE", 4 ]
+]
+
+describe("Test on {0}", suitesTable, function(suiteName, suiteSetup) {
+	it("connects to " + suiteName, suiteSetup)
+
+	// provided values are spread to beginning of callback
+	it("tests {0}", casesTable, function(query, value, assert) {
+		// test here
+		assert.end()
+	})
+})
+```
+
+```sh
+Test on sqlite
+  ✔ 1. it connects to sqlite [0/0]
+  ✔ 2. it tests INSERT [0/0]
+  ✔ 3. it tests DELETE [0/0]
+Test on mysql
+  ✔ 4. it connects to mysql [0/0]
+  ✔ 5. it tests INSERT [0/0]
+  ✔ 6. it tests DELETE [0/0]
+1..6
+# pass  6/6 [0/0] in 4 ms at 15:56:02
+```
+
 
 ## Assertions
 
@@ -164,11 +179,34 @@ This module does not have a built-in test coverage
 as existing tools just magically work. :)  
 Prefix your test command with
 [c8](https://github.com/bcoe/c8) or
-[nyc](https://github.com/istanbuljs/nyc)
-and add coverage configuration to your
-[package.json](https://github.com/litejs/cli/blob/main/package.json).
+[nyc](https://github.com/istanbuljs/nyc).
 
 ```
 c8 lj test
 ```
+
+## Options
+
+`lj test` accepts several options.
+
+ - **--globals=describe,it** - Expose methods in global scope.
+   > `--no-globals` `--globals=describe,it,test,should`
+ - **--seed=1234** - Use specified seed in mocked Math.random(), otherwise it is random.
+ - **--stack=4** - Show 4 lines is stacktrace.
+ - **--status=1** - Exit with status code showing failed tests.
+   > `--no-status`
+ - **--timeout=999** - Default timeout for all test cases in `ms`.
+
+## Configuration in package.json
+
+All command line options can be written to package.json
+
+```json
+{
+  "litejs": {
+    "test": "test/index.js"
+  }
+}
+```
+
 
