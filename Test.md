@@ -94,17 +94,19 @@ Test on mysql
  - **assert.notOk(value[, message])** - check that value is `falsy`
  - **assert.notStrictEqual(actual, expected[, message])** - `actual !== expected`
  - **assert.ok(value[, message])** - check that value is `truthy`
+ - **assert.own(actual, expected[, message])** - actual has all properties of expected (subset match). Alias: `assert.has`
+ - **assert.notOwn(actual, expected[, message])** - inverse of own. Alias: `assert.hasNot`
  - **assert.strictEqual(actual, expected[, message])** - `actual === expected`
  - **assert.throws(fn[, message])** - check that a function throws
- - **assert.type(value, expected[, message])** - check typeof value  
+ - **assert.type(value, expected[, message])** - check typeof value
    Types: arguments, array, boolean, date, function, nan, null, number, object, regexp, string, undefined
+ - **assert.anyOf(value, array[, message])** - check that value is in array
 
-### Assert controll
+### Assert control
 
  - **assert.end()** - End testCase
  - **assert.plan(count)** - Specify the number of assertions
  - **assert.setTimeout(ms)** - Override default 1sek timeout for testCase
- - **assert.wait()** - Returns a callback for resuming assertions
 
 ## Mocks
 
@@ -142,7 +144,7 @@ All mocks are restored on end of testCase.
 
 ## Snapshots
 
-See [example implementation](/litejs/cli/blob/master/test/_snapshot.js)
+See [example implementation](/litejs/cli/blob/main/test/_snapshot.js)
 
 
 ## Example
@@ -189,13 +191,19 @@ c8 lj test
 
 `lj test` accepts several options.
 
- - **--globals=describe,it** - Expose methods in global scope.
+ - **--brief** - Show failures only.
+ - **--no-color** - Disable ANSI colors.
+ - **--globals=describe,it,test** - Expose methods in global scope.
    > `--no-globals` `--globals=describe,it,test,should`
  - **--seed=1234** - Use specified seed in mocked Math.random(), otherwise it is random.
- - **--stack=4** - Show 4 lines is stacktrace.
+ - **--stack=9** - Number of lines in stacktrace.
  - **--status=1** - Exit with status code showing failed tests.
    > `--no-status`
+ - **--tap** - TAP output.
  - **--timeout=999** - Default timeout for all test cases in `ms`.
+ - **--tz=UTC** - Set timezone for tests.
+ - **--up** - Update snapshots.
+ - **--watch** - Re-run on file change.
 
 ## Configuration in package.json
 

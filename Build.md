@@ -1,6 +1,8 @@
 
 LiteJS can combine and minimize your web project with ease.
 
+Static Site Generation, Server-Side Rendering, and Client-Side Rendering
+
 
 No extra configuration files needed
 -----------------------------------
@@ -49,9 +51,40 @@ Run command `lj build --out=index.html dev.html` to get minimized index.html
  - **inline** - Embed content to html file. Useful for dynamic code loader to save one round-trip.
  - **min** - Minimize content to target file. `{hash}` will be replaced with git abbrev hash for that file.
  - **cat** - Build src file from specified files. Use comma or whitespaces as delimiter for multiple files.
- - **drop** - [Configuration Flags](#configuration-flags).
+ - **cat-drop** - [Configuration Flags](#configuration-flags) applied during source build (cat phase).
+ - **drop** - [Configuration Flags](#configuration-flags) applied during minification (min phase).
 
 [[Path-Expansion]] can be used with `min` and `cat` attributes.
+
+## Build options
+
+ - **--assets** - URL template for assets when building to a different output directory.
+   Placeholders: `{h}` git hash, `{ext}` file extension, `{name}` original file name.
+   Default: `{h}.{ext}`.
+   Example: `--assets="assets/{name}-{h}.{ext}"`
+ - **--banner** - Add commented banner to output.
+ - **--cat** - Build src files (default: true).
+ - **--fetch** - Fetch remote resources (default: true).
+ - **--min** - Minified output file.
+ - **--out** - Output file.
+ - **--readme** - Replace readme tags in file.
+ - **--ver** - Override version string.
+ - **--jsmin** - JS minifier command (default: uglifyjs). Files are appended to the command.
+ - **--worker** - Update worker file.
+
+Options can also be set in `.github/litejs.json`:
+
+```json
+{
+  "build": {
+    "jsmin": "terser -c -m --"
+  }
+}
+```
+
+When building to a different directory (`--out=build/index.html dev.html`),
+assets referenced in CSS `url()` and view templates `[src=]`
+are copied to the output directory with hash-based names using the `--assets` template.
 
 More examples
 
@@ -67,9 +100,10 @@ Configuration Flags
 --------------------
 
 Some code can be between toggleable comments.
-With `drop` attribute the builder will flip that comment.
+With `drop` and `cat-drop` attributes the builder will flip that comment.
+Use `drop` for the minification phase and `cat-drop` for the source build phase.
 
-`drop="ie8"` will change
+`drop="ie8"` on a `min` element will change
 
 ```javascript
 /*** ie8 ***/
